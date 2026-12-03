@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f7f6">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){var d=document.documentElement,t=null;
+try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+d.setAttribute('data-theme',t);
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0d1612':'#f4f7f6');})();
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a3d30'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-weight='700' font-size='37' letter-spacing='-1' fill='%23ffffff'%3ECA%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAOd0lEQVR42u2dZ1gU1xqAh4UtdAGVRWkRFom0gIoVERSQ0IvEGLGA3hSMNzG2exNjTHJjT6JEcyNqsCsWOgJKEwsKYgFBxAaIUgSlrLAN8sP7eMku6MzZ2dnC9z7+kZ3vTNl3Tz9n1LTc3sMAoD9o8AgAkAMAOQCQAwA5AJADADkAkAMAOQCQAwA5AADkAEAOAOQAQA4A5ABADgDkAEAOAOQAQA4AADkAkAMAOQCQAwA5AJADADkAkAMAOQCQAwBADgDkAEAOAOQAQA4A5ABADgDkAEAOAOQAQA4AADkAkAMAOQCQAwA5AJADADkAkAMAOQCQAwBADgDkAKRAQ6GuRpPJtLeycbQebc42MR1uPHKYMdtoqJampiaTxWIwWQyGQCTk8fldPN6zF62NrS2NLS0PntTdq6u5W1tz59H9bj4fvlESUZP7e2W1WKzpYyfMmjR1or2TraWVOg0xMxMIhRUP712rvF1UfrOgtPhxU4PiPGVHzujLe4+94YDW9jbrEG+egA85B4ZhGF1Dw2+K+3y/YHcXVxaDQUqCThxbJ45tVGAYhmH36+vySq5kXCzIv3ZV7g99SdDsNx9gqKcf4uF1LDt9sOccwwwMY8LnzvcLNjY0ouB03O6uc1cvncrJzrhU0MXjUf+IdbS07ydm62hqvfmwy2U3ZsYsGrxy6Gprf/nhgqUR87RZmtTfaudLbsr5vMNZqQWlxb29vdRlG8Gzf13+bzxHui6MuP2gejDK8aGP3+bPVxrq6ROKKr9fnVN8+cbdyru1NU+am7hdL7v4PBaDoaulbTqcbWNh6TLabqbrJBtzS/xpPnzyOD4t8WBGcmNrCwU3fuXPBHsrDp4jdycmfPnLhsElh7GhUezKtX5T3PGHtHM749MS45ISHtQ/xnO8reWo6MDwRQGhmkwmzlNkXi4MW71M1vc+0d4pZ1c8zoM7uFzrUO/OrpeDpZ9jsqPz1fgThMw4kJ7kODfoXzt/xmkGhmF3Hj1YuWOz/Rz/42czFKrYXvy2qqhYsRvh5as4Fy9bOT708Uv/5Y+hQwzwVws+Wrvi003rm5+3IpyuoeVZ1A9fR65b9bK7WxEeroGefoiHF0GZwgeFHMs/WrTn6x8ZdDrO49s6O3yWLUkqyJHyvKfzzvosi27r7JD7w430DSTaSnfi2I4f46DicnwaNueHjwmU6N18ftCKmBt3K0k5e+mdiqAVMfLtMFVTU3vV40K8JApXZTnm+QZuWbaKUMiqHVuKK8pIvIbiirKlW76X45N1dxnPMbNACAzz9Bmiq6eacoy1tYtd8Y2amhr+kMzLhXtTTpJ+JUez0hPzzylFVbQvmkzmvFkBKiiHgZ7+oe+34K9nYBgmEApXx26V0e2t2L6J291F/WM1NjTynzodOTxaMUoWkuX4beVac7YJoZD96Un3HtfK6PYaWp7FHj9E/WNd6B9K10Aft7Ixt5zmPF6l5PCaMDnYfQahkN7e3t8SZPvl7Tp5hOIhFRqNtiggVNpSKThcdeRg0Olb/7maaFRuSVF1XY1M77Cl7cWJc2eofKY+E6eaGbOlTCTQzXO4gZGKyBEdGGZtak40KuFcJgU3eSQrjcpnuiRYvCqK0CNO19BY4B+sCnKo02iffxBJNEogFKYW5lFwkxdullIzxoZhmDnbxMt1sngZ8eM3COPAiwJCaTSa0ssRMt3Lgj2CaFRJZTk1/Zi9vb1ZlwupeaBRAWFi32jhjWuphXkFpcVEk7Jgj5D0TPnk+EdoBELU+evFlN1nfikV56JraMz3Ey8L9iSdwDBsT/IJUkooJZPDZOiwyQ7OCIEXb16n7D4v3Sql4CyBbp5i09saW1uSz+dgGJZamNfQ8kwudVtkSJhDGuw+g1B/6GvK7t2l7D7rGhu0pznL+iyS7c/4tNMCoRDDMKFItD89cfX8JURbxVEBYev37FTWnCNwmidCVPPz1qbnLZgKwTGzEOu5EvX07Es5/fq/+1JOi3p6iCa7wD9Emv40ecqhoa4+fowjQmDlo/uYaiHZ533m0vm+KyQeNzUg1Iul7ImXpxyOnNH4Z+b1pbbhqSqZwWIwJEfLdicmiFdOk1HGF+VVLZVWDlekbONVJUCV5Ajz9DH4+9zpe49rc0uKxA47e/VSTcMToolPc0Yc/ZezHHajrNEC65sbVUkOyQH6vcknJTu+enp69qWcIpq4mpqaXMZppZXDwmQEWmBrW5vKmOFgbeNq97e5fV083sEzKf0evD896VX7hRDzZgWQsi6QUjnM2YhyPO9oVxk5JOsEp3Kznre3DdRMSynMJXoKAz39UE9vJZPDzNgELVARJgCTgo6m1gczfd9aFe1LXBJSb2lQhDLJwaDTkfO6l7xu1ZBjjvf7Olraff9yvary2p3bbwgpvF5yt/YR4bq/nYODtY3SyKHJZCHHComXu8pSFd2dlPDWqL1IbVrkealykEOLhS4HXyBQATMm2DmK/ZpfdLTjmVt0KDMVYX6aZC6luHIw6ej1Z1GPSCWzjYNnUvB86y862k/lZiHUb+ZQuF5SKjn4QvRfvzpNXdnNkGxB9Pb27sFd2UTtLY1QDjm4Xeiz/uU1mEQikqsd869dxT+Tvrii7Gb1HaIntbfiTLBzVAI5uqRocdCJrG1RTKIkppjjqYpKn3lQVi2VrlgRCJDXo6IN1ykO7i6unL/vGFPf3Jh+IZ9QIsezMzq4XKKnDvX0NiC4B44c5MAwDHnTviE6ekoth+Ry530pp4hO1+B2dx0lvkkci8GI9A1UAjlqiY8x/k8OXV3lNWO4gVGAm0ffvwiEwvi0RISk0EqWqMAwtNl3lMrx6Ek9WqAhJRmjjFgYID47C22KKIZhtx9UF5XfJBrFMbNwdxmv6HIgT+gaOcxYSc2g0WiL/KWtivYFbaiFgmqptO3JK+W30ALlOKlaSrwnTJFcLJ65PY7iywhw82AbDUXLrijKOW7dq0Jbpkx0Mb7iIN+1JP//WaurL/ALUehiRSAUllSWIwTaWlopoxlmxmzvCVMU5GKiAkPVZblekoSkU8/nIkQZGxrh32VQcZBc7ShHTIezfSa5KbQciQXn0HaLpnh2gvT0u9pRvsh0dzkSBjieNDddLrsx2ZHwerIpji55JVeUSI5XdcC+fzmRk7Vw/Rqy0s/ZFT/R3olQiJfrZAv2iBrU3iaZ5xwYhsUhNeTcnMdR86VuiFnOPX+933+EtuCR/Jkezkwh8TqPZBLeR4RGo6FtaEmdHKfzziIsUnId46CrTcXUFf+pHgN9lFV0AWci1qbmYqsdnz5rzi0uIvE6T+ZmIYxVzfcLktEQNzlyCEUihK29GHQ6BQv97K04o0aa9vtR6Z2KJ81NONOJDgoX67E+mpWGsPb1DbR1dmRcLCAaNdzAKGjaDMWVA8OwPckn79fXEY2aPWOWrOUImT7g7uOHM1NxJtLvWNch3OEEShakHapkVC0lTQ6egL9y+2aiUV6uk98ZYSo7M1gMRvQARTJPwD+OeyM5yVHyksryqpqHpF/w2SsXETYfcHMeR+iNM1TL8ar8JrrHF41Gi5n9kezkmOcbOMzAcKDa30Drjvr7aYr3ih46kyKLCxaKRGib6C2WQb8tyf05n21aT3SGR1RgqKXJSBl1SyybM7/fj3p6erYfO4C/1iI2M48n4J/IyZKR0IeRSqt5swJInz9Fshyt7W2R61YRWgvKpDM2Lv1KFk95VeRiq5Fm/X50ICMZ//6nknN60y8UvJDZcs5b1VUIb3rT19ENJ7sCR35P8NXbZV/8/BOhkAA3j8j3g8i9DLtRnJWR0f1+1MHlro/Du5FSv6sBZFSm9Mk8FKJaKpNhgvi0xDW/bSMU8vMXa5xHv0vWBRjo6R/4buNArf+VsVvwV/o+8BJfR9TQ8uzc1UsyleNYdjpCI3ncu/bv2byr6HJgGBabcIjQNmdaLFbqtt9JGW3R0dJO3rrT1nJUv58mFeQczEjGn1p0UBgp3xwhGltb0LrXyM08ZDjAuPnAnk82foe//mGgp382dp/Y3EyimBmzU7f9PtbWbqDi/OOfvsWfmqudgxPHloLujf5KFpSSK8LLl8ROZ9mOPh/MSA5Y/kkr7hajrrb20R+37Vz17UDtzzcze4bPlT8TxPZRec39+rqwNcsIbUMu2YItvVNR+ZCKre5SC/PauZ1Eo7RZmnO9/ZVDDgzDCm9cc104OxP3LnpqamoL/UPKjqRsiFk+UFtDDA119dkzfC7EHYlft1Ffp/9J7VU1D30+j8bfWY5h2BBdvVAPb4qroq/p5vNP551F6vAgrWSh7o3U8/2CN3z2JdG3l91+UJ1TXHS9qrK67lF9UxO362U3n6eno2uoqzd0iIGL7ZgpTmOnOrm8OadJu5C/+D/fvHX5UPLWnTNR9xr3Whp16ZZUGzK351+T3bSur37d9N/Tx4hGUbdg9UB6UnJBzvK5Cz8Ln4t/7wa7URy7URzkk3a+5K79Y0dc0gkqX16vMlA6462ts2Pd7lj7Of7bDv+J9lph/AhFov3pSc6RobsTE8AMNOSw1L2xteXbP3b8sHdXoJtn5PtB01zGSbPPhyTP29sOZabuTjyO/23ngKLI8QqBUHgqL/tUXrY2S9Nj3ASfiVMnObxnY/EOcrlb2/A0t6Qo7UJ+bnERT8CHr1aZKqR40GKxHKxsHKxtLNgjTI3ZI4YZs42GarM0NZlMFpPFpNOFIhFPwO/q7m5pe9H8vLWuseFu3aOqmofFFWVPnzXD16nKcgCDt0IKgBwAyAGAHADIAQAgBwByACAHAHIAIAcAcgAgBwByACAHAHIAAMgBgBwAyAGAHADIAYAcAMgBgBwAyAGAHAAAcgAgBwByACAHAHIAIAcAcgAgBwByACAHAHIAAMgBgBwAyAGAHADIAYAcAMgBgBwAyAGAHAAAcgAgBwByACAHAHIAIAcAcgAgBwByAIOHvwAW8O1BqPtwmwAAAABJRU5ErkJggg==">
+<title>CA Abhay Kumar Gupta | Gupta Abhay Kumar &amp; CO, Chartered Accountants</title>
+<meta name="description" content="Gupta Abhay Kumar &amp; CO Audit, taxation, finance and insurance advisory by CA Abhay Kumar Gupta, FCA, with nine years of practice in Govind Nagar, Kanpur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14201b; --green:#0d5c46; --green-h:#0a3d30; --green-d:#0a3d30; --green-t:#0d5c46; --red:#c23b2e; --paper:#f4f7f6; --white:#ffffff;
+  --mute:#51625b; --line:#d5dfdb; --rule:rgba(70,120,160,.14);
+  --glass:rgba(244,247,246,.55); --hline:rgba(20,32,27,.1); --deep:#14201b; --foot:#0b1410; --on-ink:#ffffff;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color-scheme:light;
+  transition-property:--ink,--green,--green-h,--green-d,--green-t,--red,--paper,--white,--mute,--line,--rule,--glass,--hline,--deep,--foot,--on-ink;
+  transition-duration:.5s;transition-timing-function:ease;
+}
+:root[data-theme="dark"]{
+  --ink:#e6efeb; --green:#17805f; --green-h:#21996f; --green-d:#0b2b23; --green-t:#62d3ab; --red:#e0503f; --paper:#0d1612; --white:#14211c;
+  --mute:#9fb3ab; --line:#26382f; --rule:rgba(130,180,220,.09);
+  --glass:rgba(13,22,18,.55); --hline:rgba(255,255,255,.09); --deep:#08110d; --foot:#050a07; --on-ink:#0d1612;
+  color-scheme:dark;
+}
+/* registering the colours lets the whole page fade between themes */
+@property --ink{syntax:'<color>';inherits:true;initial-value:#14201b}
+@property --green{syntax:'<color>';inherits:true;initial-value:#0d5c46}
+@property --green-h{syntax:'<color>';inherits:true;initial-value:#0a3d30}
+@property --green-d{syntax:'<color>';inherits:true;initial-value:#0a3d30}
+@property --green-t{syntax:'<color>';inherits:true;initial-value:#0d5c46}
+@property --red{syntax:'<color>';inherits:true;initial-value:#c23b2e}
+@property --paper{syntax:'<color>';inherits:true;initial-value:#f4f7f6}
+@property --white{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --mute{syntax:'<color>';inherits:true;initial-value:#51625b}
+@property --line{syntax:'<color>';inherits:true;initial-value:#d5dfdb}
+@property --rule{syntax:'<color>';inherits:true;initial-value:rgba(70,120,160,.14)}
+@property --glass{syntax:'<color>';inherits:true;initial-value:rgba(244,247,246,.55)}
+@property --hline{syntax:'<color>';inherits:true;initial-value:rgba(20,32,27,.1)}
+@property --deep{syntax:'<color>';inherits:true;initial-value:#14201b}
+@property --foot{syntax:'<color>';inherits:true;initial-value:#0b1410}
+@property --on-ink{syntax:'<color>';inherits:true;initial-value:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans)}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.12;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,3.8vw,2.9rem)}
+h3{font-size:1.35rem}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1120px,100% - 56px);margin-inline:auto;position:relative;z-index:2}
+section{padding:96px 0}
+.ruled{background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px)}
+
+/* the red margin of an accounts book, running down the whole page */
+body::before{content:"";position:fixed;top:0;bottom:0;left:max(9px,calc((100vw - 1120px)/2 - 34px));width:6px;
+  border-left:1px solid var(--red);border-right:1px solid var(--red);opacity:.4;z-index:1;pointer-events:none}
+
+/* header */
+:root[data-theme="dark"] .stamp{mix-blend-mode:normal}
+header.top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--hline)}
+header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:70px}
+.brand{text-decoration:none;font:500 1.2rem/1.1 var(--serif)}
+.brand small{display:block;font:400 .78rem var(--sans);color:var(--mute);margin-top:3px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:.96rem}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--red)}
+.btn{display:inline-block;text-decoration:none;font:500 1rem/1 var(--sans);padding:15px 24px;border-radius:3px;background:var(--green);color:#fff;border:1.5px solid var(--green);cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--green-h)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--on-ink)}
+.bar .btn{padding:12px 18px;font-size:.92rem}
+.bar{position:static}
+.menu-btn{display:none;flex:none;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;cursor:pointer;padding:0;position:relative}
+.menu-btn span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease,top .25s ease}
+.menu-btn span:nth-child(1){top:14px}.menu-btn span:nth-child(2){top:20px}.menu-btn span:nth-child(3){top:26px}
+header.open .menu-btn span:nth-child(1){top:20px;transform:rotate(45deg)}
+header.open .menu-btn span:nth-child(2){opacity:0}
+header.open .menu-btn span:nth-child(3){top:20px;transform:rotate(-45deg)}
+.m-only{display:none}
+.theme-btn{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer}
+.ticon{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;overflow:hidden;transition:border-color .2s,transform .3s}
+.theme-btn:hover .ticon{border-color:var(--red);transform:rotate(15deg)}
+.ticon svg{position:absolute;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .35s ease}
+.ticon .sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+.ticon .moon{opacity:1}
+:root[data-theme="dark"] .ticon .sun{opacity:1;transform:none}
+:root[data-theme="dark"] .ticon .moon{opacity:0;transform:rotate(90deg) scale(.4)}
+.tlabel{display:none}
+.scrim{display:none}
+:root{--hh:71px}
+@media(max-width:820px){
+  .menu-btn{display:block}
+  .bar>.btn{display:none}
+  nav{display:block;position:fixed;z-index:2;top:var(--hh);right:0;bottom:0;width:min(320px,86vw);background:var(--paper);border-left:1px solid var(--line);
+    box-shadow:-24px 0 40px -28px rgba(10,61,48,.5);overflow-y:auto;transform:translateX(100%);visibility:hidden;
+    transition:transform .35s cubic-bezier(.3,.7,.2,1),visibility 0s .35s}
+  header.open nav{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.3,.7,.2,1),visibility 0s}
+  .scrim{display:block;position:fixed;z-index:1;top:var(--hh);left:0;right:0;bottom:0;background:rgba(10,20,16,.5);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+  header.open .scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
+  nav li{opacity:0;transform:translateX(18px);transition:opacity .3s ease,transform .3s ease}
+  header.open nav li{opacity:1;transform:none;transition-delay:calc(.14s + var(--n) * .05s)}
+  nav li:nth-child(1){--n:0}nav li:nth-child(2){--n:1}nav li:nth-child(3){--n:2}nav li:nth-child(4){--n:3}nav li:nth-child(5){--n:4}nav li:nth-child(6){--n:5}
+  nav ul{flex-direction:column;gap:0;padding:6px 28px 24px}
+  nav li{border-bottom:1px solid var(--line)}
+  nav li a{display:block;padding:16px 0;font-size:1.05rem;border-bottom:0}
+  nav li.theme-li{padding:12px 0}
+  .theme-btn{width:100%}
+  .tlabel{display:inline;font-size:1.05rem}
+  nav li.m-only{display:block;border-bottom:0;padding-top:18px}
+  nav li.m-only a{text-align:center;padding:15px 24px}
+}
+
+/* hero */
+.hero{padding:76px 0 100px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+h1{font-size:clamp(2.7rem,5.8vw,4.9rem);font-weight:500;line-height:1.04}
+.lede{margin-top:26px;font-size:1.15rem;color:var(--mute);max-width:31em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.who{margin-top:44px;padding-left:18px;border-left:3px solid var(--red);font-size:.98rem;color:var(--mute)}
+.who b{display:block;color:var(--ink);font:500 1.15rem var(--serif)}
+
+.sheet{--rh:44px;position:relative;background:var(--white);border:1px solid var(--line);border-radius:4px;transform:rotate(1.4deg);
+  box-shadow:0 2px 0 var(--line),0 40px 70px -35px rgba(10,61,48,.45);padding:0 0 70px;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rh) - 1px),var(--rule) calc(var(--rh) - 1px) var(--rh))}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:46px;width:5px;border-left:1px solid var(--red);border-right:1px solid var(--red);opacity:.45}
+.sheet h2{font-size:1.25rem;padding:22px 24px 14px 66px;border-bottom:2px solid var(--ink);background:var(--white)}
+.cols,.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 24px 0 66px}
+.cols{font:600 .86rem var(--sans);color:var(--green-t);height:var(--rh);align-items:center;background:var(--white);border-bottom:1px solid var(--line)}
+.row{height:var(--rh);align-items:center;font-size:.95rem;border-bottom:1px solid transparent}
+.row span:last-child{font-family:var(--serif);font-weight:500;color:var(--green-t)}
+.total{position:absolute;left:0;right:0;bottom:0;height:70px;padding:0 24px 0 66px;display:flex;align-items:center;font:600 1rem var(--sans);border-top:2px solid var(--ink);border-bottom:4px double var(--ink);background:var(--white)}
+.stamp{position:absolute;right:22px;bottom:12px;font:600 1.05rem/1 var(--serif);color:var(--red);border:3px solid var(--red);border-radius:4px;padding:10px 16px;
+  letter-spacing:.06em;transform:rotate(-9deg);opacity:.9;mix-blend-mode:multiply}
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-4px)}}
+@keyframes outStamp{from{opacity:.9;transform:rotate(-9deg) scale(1)}to{opacity:0;transform:rotate(-9deg) scale(.95)}}
+.sheet.anim .row{opacity:0;transform:translateY(6px);animation:in .5s ease forwards;animation-delay:calc(.35s + var(--i)*.28s)}
+.sheet.anim .stamp{opacity:0;animation:stamp .45s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:2.4s}
+.sheet.fade .row{animation:out .5s ease forwards;animation-delay:0s}
+.sheet.fade .stamp{animation:outStamp .5s ease forwards;animation-delay:0s}
+@keyframes stamp{from{opacity:0;transform:rotate(-9deg) scale(1.7)}to{opacity:.9;transform:rotate(-9deg) scale(1)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:56px}.hero{padding:48px 0 72px}.sheet{transform:none}}
+@media(prefers-reduced-motion:reduce){:root{transition:none!important}.totop,.totop.show,.ticon,.ticon svg{transition:none!important}nav,header.open nav,.scrim,header.open .scrim,nav li,header.open nav li,.info a,.menu-btn span{transition:none!important}.sheet.anim .row,.sheet.fade .row{animation:none;opacity:1;transform:none}.sheet.anim .stamp,.sheet.fade .stamp{animation:none;opacity:.9;transform:rotate(-9deg)}html{scroll-behavior:auto}}
+
+@media(max-width:600px){
+  html{scroll-padding-top:72px}
+  body{font-size:16px}
+  section{padding:64px 0}
+  :root{--hh:65px}
+  .bar{height:64px}
+  .brand{font-size:1.05rem}
+  .hero{padding:36px 0 56px}
+  .cta .btn{flex:1 1 100%;text-align:center}
+  .sheet{--rh:56px}
+  .sheet::before{left:34px}
+  .sheet h2{padding-left:50px;font-size:1.1rem}
+  .cols,.row{padding:0 14px 0 50px;gap:10px;font-size:.82rem;line-height:1.25}
+  .row{font-size:.84rem}
+  .total{padding-left:50px}
+  .stamp{right:12px;font-size:.9rem;padding:8px 12px}
+  .head{margin-bottom:32px}
+  .acc{padding:24px 0}
+  .clients{padding:48px 0}
+  .clients li{padding:9px 16px;font-size:.92rem}
+  summary{--fs:1.1rem}
+  .info li{grid-template-columns:78px 1fr}
+  form{padding:22px}
+  form .btn,.btn.wa{width:100%;text-align:center}
+  .about .wrap{gap:32px}
+}
+
+/* services as account heads */
+.head{max-width:36em;margin-bottom:48px}
+.head p{margin-top:16px;color:var(--mute)}
+.heads{border-top:2px solid var(--ink)}
+.acc{display:grid;grid-template-columns:.9fr 1.1fr 1fr;gap:36px;padding:30px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.acc:hover{background:var(--white);padding-left:18px;padding-right:18px}
+.acc p{color:var(--mute)}
+.acc ul{list-style:none;margin:0;padding:0;font-size:.95rem}
+.acc li{padding:4px 0 4px 18px;position:relative}
+.acc li::before{content:"";position:absolute;left:0;top:.9em;width:8px;height:2px;background:var(--red)}
+@media(max-width:860px){.acc{grid-template-columns:1fr;gap:12px}.acc:hover{padding-left:0;padding-right:0;background:none}}
+
+/* back to top */
+.totop{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:9;width:50px;height:50px;border-radius:50%;border:0;background:var(--green);color:#fff;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 14px 26px -10px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(20px) scale(.7);
+  transition:opacity .3s ease,transform .4s cubic-bezier(.3,1.4,.5,1),visibility 0s .4s,background .15s}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .4s cubic-bezier(.3,1.4,.5,1),visibility 0s,background .15s}
+.totop.show:hover{background:var(--green-h);transform:translateY(-4px)}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.totop{right:16px;width:46px;height:46px}}
+
+/* message */
+.message{background:var(--white);border-block:1px solid var(--line)}
+.message .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px;align-items:center}
+.frame{position:relative;max-width:380px;width:100%}
+.frame::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);border:2px solid var(--red);border-radius:3px}
+.portrait{margin:0;position:relative;aspect-ratio:4/5;background:var(--green-d);border-radius:3px;overflow:hidden}
+.portrait .mono{position:absolute;inset:0;display:grid;place-items:center;font:500 5rem var(--serif);letter-spacing:.04em;color:rgba(255,255,255,.88)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.message blockquote{margin:22px 0 0;padding:0}
+.message blockquote::before{content:"\201C";display:block;font:600 5.5rem/.7 var(--serif);color:var(--red);height:2.6rem}
+.message .lead{font:400 clamp(1.3rem,2.3vw,1.75rem)/1.5 var(--serif);letter-spacing:-.005em}
+.message blockquote p+p{margin-top:18px;color:var(--mute)}
+.sig{margin-top:28px;padding-top:16px;border-top:2px solid var(--ink);color:var(--mute);font-size:.95rem;max-width:30em}
+.sig b{display:block;color:var(--ink);font:500 1.25rem var(--serif);margin-bottom:2px}
+@media(max-width:860px){.message .wrap{grid-template-columns:1fr;gap:48px}.frame{max-width:290px}}
+
+/* about */
+.about{background:var(--green-d);color:#eaf2ef}
+.about .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:72px;align-items:center}
+.seal{width:min(100%,300px);justify-self:center;color:#ff8a7a;transform:rotate(-8deg)}
+.seal text{fill:currentColor}
+.about p{margin-top:20px;color:#b9cdc6;max-width:36em}
+.about h2{color:#fff}
+.facts{margin:36px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.facts div{padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
+.facts dt{font-size:.86rem;color:#9bb5ad}
+.facts dd{margin:2px 0 0;font:500 1.1rem var(--serif);color:#fff}
+.creds{margin-top:34px}
+.creds h3{font-size:1.1rem;color:#fff;margin-bottom:14px}
+.creds ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.creds li{padding:7px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.88rem;color:#e3eeea}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:40px}.seal{width:200px;justify-self:start}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:2px dashed var(--line)}
+.steps li{counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:600 .95rem var(--sans);margin-bottom:18px;position:relative}
+.steps h3{font-size:1.2rem;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:.96rem}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:40px}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* clients + faq */
+.clients{background:var(--white);border-block:1px solid var(--line);padding:64px 0}
+.clients ul{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.clients li{padding:11px 20px;border:1.5px solid var(--ink);border-radius:999px;font-weight:500;font-size:.98rem}
+.faq{max-width:46em}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{--fs:1.22rem;cursor:pointer;font:500 var(--fs)/1.35 var(--serif);list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:block;width:1.5rem;height:calc(var(--fs) * 1.35);line-height:calc(var(--fs) * 1.35);text-align:center;color:var(--red);font-family:var(--sans);font-weight:500;font-size:1.5rem;transform-origin:50% 50%;transition:transform .25s ease}
+details.is-open summary::after{transform:rotate(45deg)}
+details{overflow:hidden}
+details p{margin-top:12px;color:var(--mute)}
+
+/* contact */
+.contact{background:var(--deep);color:#e9f0ed}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.contact .head p{color:#a8bab3}
+.info{list-style:none;margin:0;padding:0}
+.info li{display:grid;grid-template-columns:100px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.16)}
+.info span:first-child{color:#8fa79f;font-size:.92rem}
+.info div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.info a{display:inline-block;text-decoration:none;color:#fff;padding-bottom:3px;background:linear-gradient(#fff,#fff) 0 100%/100% 1.5px no-repeat;transition:transform .25s ease}
+.info a:hover,.info a:focus-visible{transform:translateX(10px)}
+.btn.wa{background:#1fa463;border-color:#1fa463;margin-top:26px}
+.btn.wa:hover{background:#178a53}
+form{background:var(--paper);color:var(--ink);padding:32px;border-radius:4px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:.92rem;font-weight:500}
+input,select,textarea{font:400 1rem var(--sans);padding:12px 13px;border:1px solid var(--line);border-radius:3px;background:var(--white);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-self:start}
+.note{font-size:.86rem;color:var(--mute)}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:44px}}
+
+footer{background:var(--foot);color:#8fa79f;padding:30px 0 36px;font-size:.86rem}
+footer p{max-width:64em}
+footer p+p{margin-top:8px}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.fl{flex:1 1 420px}
+.social span{display:block;color:#c9d8d2;font-size:.9rem;margin-bottom:12px}
+.social ul{list-style:none;margin:0;padding:0;display:flex;gap:10px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;color:#dbe7e2;transition:transform .2s,background .2s,border-color .2s}
+.social a:hover,.social a:focus-visible{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-3px)}
+.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<header class="top" id="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Gupta Abhay Kumar &amp; CO<small>Chartered Accountants</small></a>
+    <nav id="menu" aria-label="Main"><ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">How we work</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="theme-li"><button class="theme-btn" id="tbtn" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span class="ticon">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+        <span class="tlabel">Dark mode</span>
+      </button></li>
+      <li class="m-only"><a class="btn" href="#contact">Book a consultation</a></li>
+    </ul></nav>
+    <a class="btn" href="#contact">Book a consultation</a>
+    <button class="menu-btn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="scrim" id="scrim"></div>
+</header>
+
+<main id="top">
+<section class="hero ruled">
+  <div class="wrap">
+    <div>
+      <h1>Accounts that balance. Advice you can act on.</h1>
+      <p class="lede">Audit, taxation, finance and insurance advice for businesses and families, handled personally by a Chartered Accountant with nine years of practice.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Book a consultation</a>
+        <a class="btn line" href="#services">See what we do</a>
+      </div>
+      <p class="who"><b>CA Abhay Kumar Gupta</b>FCA, B.Tech (Marine Engineering). Proprietor, Gupta Abhay Kumar &amp; CO</p>
+    </div>
+
+    <aside class="sheet anim" aria-label="How the firm works for you">
+      <h2>Statement of work</h2>
+      <div class="cols"><span>Dr. You bring</span><span>Cr. We deliver</span></div>
+      <div class="row" style="--i:1"><span>Bills and bank statements</span><span>Books that tally</span></div>
+      <div class="row" style="--i:2"><span>Income and expenses</span><span>Tax planned and filed</span></div>
+      <div class="row" style="--i:3"><span>Invoices and purchases</span><span>GST reconciled</span></div>
+      <div class="row" style="--i:4"><span>Notices and queries</span><span>Replies on time</span></div>
+      <div class="row" style="--i:5"><span>Policies and claims</span><span>Cover that pays out</span></div>
+      <div class="row" style="--i:6"><span>Plans and projections</span><span>Reports lenders accept</span></div>
+      <div class="total">Dr. = Cr.</div>
+      <div class="stamp">BALANCED</div>
+    </aside>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Six account heads, one accountable partner</h2>
+      <p>Your audit, taxes and insurance affect each other. Handling them together means fewer gaps and no duplicated effort.</p>
+    </div>
+    <div class="heads">
+      <article class="acc"><h3>Audit and assurance</h3><p>Independent review that lenders, regulators and owners can rely on.</p>
+        <ul><li>Statutory, tax and internal audit</li><li>Concurrent audit of banks</li><li>Information systems and social audit</li></ul></article>
+      <article class="acc"><h3>Direct taxation</h3><p>Accurate returns and planning that keep you compliant and keep tax payable lower.</p>
+        <ul><li>Income tax returns and planning</li><li>Assessments and notices</li><li>TDS and advance tax</li></ul></article>
+      <article class="acc"><h3>GST and indirect tax</h3><p>From registration to reconciliation, so credits are claimed and returns go on time.</p>
+        <ul><li>Registration and monthly returns</li><li>Input credit reconciliation</li><li>Replies to GST notices</li></ul></article>
+      <article class="acc"><h3>Accounting and compliance</h3><p>Reliable books and a calendar of due dates that someone else keeps for you.</p>
+        <ul><li>Bookkeeping and management reports</li><li>Payroll and statutory filings</li><li>Company and firm compliances</li></ul></article>
+      <article class="acc"><h3>Insurance advisory</h3><p>Cover matched to real exposure, and support when a claim has to be made.</p>
+        <ul><li>Insurance survey and loss assessment</li><li>Claim documentation and follow-up</li><li>Coverage review and policy comparison</li></ul></article>
+      <article class="acc"><h3>Finance advisory</h3><p>Practical guidance on funding, cash flow and the numbers behind a decision.</p>
+        <ul><li>Project reports and loan proposals</li><li>Cash flow and working capital</li><li>Business and investment planning</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="message" class="message">
+  <div class="wrap">
+    <div class="frame">
+      <figure class="portrait">
+        <span class="mono" aria-hidden="true">AKG</span>
+        <!-- Put the photo next to this file and name it abhay-kumar-gupta.jpg -->
+        <img src="abhay-kumar-gupta.jpg" alt="CA Abhay Kumar Gupta" onerror="this.remove()">
+      </figure>
+    </div>
+    <div>
+      <h2>A word from the CA</h2>
+      <blockquote>
+        <p class="lead">Behind every set of accounts is a business, and behind every return is a person relying on it. I read each file myself, explain it in plain words, and stand behind whatever goes out under my signature.</p>
+        <p>If you are unsure where to begin, call me. A short conversation usually makes the next step clear.</p>
+        <div class="sig"><b>CA Abhay Kumar Gupta</b>FCA, B.Tech (Marine Engineering), Proprietor</div>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Seal of Gupta Abhay Kumar and CO">
+      <defs><path id="ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text font-family="Instrument Sans,Arial,sans-serif" font-weight="600" font-size="11.5" letter-spacing="2.2" textLength="468" lengthAdjust="spacing"><textPath href="#ring">GUPTA ABHAY KUMAR &amp; CO ✦ CHARTERED ACCOUNTANTS ✦</textPath></text>
+      <text x="100" y="109" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="42">CA</text>
+      <text x="100" y="129" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10.5" letter-spacing="1.4">A. K. GUPTA</text>
+    </svg>
+    <div>
+      <h2>A practice built on one person’s signature</h2>
+      <p>Gupta Abhay Kumar &amp; CO is a proprietorship run by CA Abhay Kumar Gupta. Nine years across finance, audit, taxation and insurance mean the firm sees a client’s whole position, not just one return or one audit at a time.</p>
+      <p>You deal directly with the proprietor. You get a plain explanation, a written record of what was done and why, and filings that go out well before the deadline.</p>
+      <dl class="facts">
+        <div><dt>Proprietor</dt><dd>CA Abhay Kumar Gupta</dd></div>
+        <div><dt>Experience</dt><dd>9 years in practice</dd></div>
+        <div><dt>Qualification</dt><dd>FCA, B.Tech (Marine Engineering)</dd></div>
+        <div><dt>Office</dt><dd>Govind Nagar, Kanpur</dd></div>
+      </dl>
+      <div class="creds">
+        <h3>Credentials</h3>
+        <ul>
+          <li>DISA (ICAI)</li><li>SLA (IRDA)</li><li>Licentiate (IIISLA)</li><li>Social Auditor (ISAI)</li>
+          <li>Independent Director Databank, lifetime registered (IICA)</li><li>Concurrent Audit of Banks course (ICAI)</li><li>Qualified ACET (IAI)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="head"><h2>How an engagement runs</h2><p>The same four steps every time, so you always know what happens next.</p></div>
+    <ol class="steps">
+      <li><h3>Understand</h3><p>A first conversation about your business, your records and what you need.</p></li>
+      <li><h3>Scope and quote</h3><p>A written scope, timeline and fee before any work begins.</p></li>
+      <li><h3>Execute</h3><p>Work done and reviewed by the proprietor, with questions raised early.</p></li>
+      <li><h3>Deliver and follow up</h3><p>Filings and reports handed over, with reminders for what comes next.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="clients">
+  <div class="wrap">
+    <h2>Who we work with</h2>
+    <ul>
+      <li>Salaried individuals</li><li>Traders and shopkeepers</li><li>Doctors and other professionals</li>
+      <li>Private limited companies</li><li>LLPs and partnership firms</li><li>Trusts and societies</li>
+    </ul>
+  </div>
+</div>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Common questions</h2></div>
+    <div class="faq">
+      <details><summary>What documents do I need to get started?</summary><p>Usually PAN, bank statements, sales and purchase records, and last year’s returns. We share a short checklist after the first call, specific to your case.</p></details>
+      <details><summary>Can you handle an income tax or GST notice I have received?</summary><p>Yes. Send us the notice as soon as it arrives. We check the deadline, gather the records and prepare the reply.</p></details>
+      <details><summary>How are fees decided?</summary><p>By the scope of work. You receive the scope and fee in writing before we begin, so there are no surprises later.</p></details>
+      <details><summary>Can you work with me remotely?</summary><p>Most work can be done over phone, video and secure document sharing. We will tell you if something needs an in-person visit.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <div class="head"><h2>Talk to CA Abhay Kumar Gupta</h2><p>Tell us what you need. We will reply with the next step and a suggested time to speak.</p></div>
+      <ul class="info">
+        <li><span>Phone</span><div><a href="tel:+918081310055">+91 80813 10055</a><a href="tel:+918318975867">+91 83189 75867</a></div></li>
+        <li><span>Email</span><div><a id="mail" href="mailto:caakg5720@gmail.com">caakg5720@gmail.com</a><a href="mailto:caakg5720@yahoo.com">caakg5720@yahoo.com</a></div></li>
+        <li><span>Office</span><span>125/72, L Block, Govind Nagar, Kanpur 208006</span></li>
+        <li><span>Hours</span><span>Monday to Saturday, 10:00 am to 7:00 pm</span></li>
+      </ul>
+      <a class="btn wa" href="https://wa.me/918081310055?text=Hello%20CA%20Abhay%20Kumar%20Gupta%2C%20I%20would%20like%20to%20discuss%20a%20requirement.">Message on WhatsApp</a>
+    </div>
+    <form id="f" novalidate>
+      <label>Your name<input id="n" autocomplete="name" required></label>
+      <label>Phone or email<input id="c" autocomplete="email" required></label>
+      <label>Service needed
+        <select id="s"><option>Audit and assurance</option><option>Direct taxation</option><option>GST and indirect tax</option><option>Accounting and compliance</option><option>Insurance advisory</option><option>Finance advisory</option><option>Other</option></select></label>
+      <label>Message<textarea id="m"></textarea></label>
+      <button class="btn" type="submit">Send enquiry by email</button>
+      <p class="note" id="msg" role="status">This opens your email app with the details filled in.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="fl">
+    <p>© <span id="y">2026</span> Gupta Abhay Kumar &amp; CO, Chartered Accountants. CA Abhay Kumar Gupta, Proprietor.</p>
+    <p>The content of this website is meant for general information, not to advertise or solicit work, and should not be taken as professional advice. For guidance on your own situation, please contact the firm directly.</p>
+    <p>125/72, L Block, Govind Nagar, Kanpur 208006</p>
+    </div>
+    <div class="social">
+      <span>Follow us</span>
+      <ul>
+        <!-- Replace each # with the real profile link -->
+        <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+        <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+        <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></li>
+        <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a></li>
+        <li><a href="https://wa.me/918081310055" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+
+/* theme toggle */
+(function(){
+  var d=document.documentElement,btn=document.getElementById('tbtn'),lab=btn.querySelector('.tlabel'),meta=document.querySelector('meta[name="theme-color"]');
+  function apply(t,save){
+    d.setAttribute('data-theme',t);
+    if(meta)meta.setAttribute('content',t==='dark'?'#0d1612':'#f4f7f6');
+    btn.setAttribute('aria-pressed',t==='dark');
+    btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+    lab.textContent=t==='dark'?'Light mode':'Dark mode';
+    if(save){try{localStorage.setItem('theme',t)}catch(e){}}
+  }
+  apply(d.getAttribute('data-theme')||'light',false);
+  btn.addEventListener('click',function(){apply(d.getAttribute('data-theme')==='dark'?'light':'dark',true);});
+  var mq=matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener)mq.addEventListener('change',function(e){var v=null;try{v=localStorage.getItem('theme')}catch(x){}if(!v)apply(e.matches?'dark':'light',false);});
+})();
+
+/* back to top */
+(function(){
+  var b=document.getElementById('totop'),tick=false;
+  function upd(){tick=false;b.classList.toggle('show',window.pageYOffset>480);}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  upd();
+})();
+
+/* mobile menu */
+(function(){
+  var h=document.getElementById('hdr'),b=document.getElementById('mbtn');
+  function set(o){h.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  b.addEventListener('click',function(){set(!h.classList.contains('open'));});
+  document.getElementById('scrim').addEventListener('click',function(){set(false);});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  window.addEventListener('resize',function(){if(innerWidth>820)set(false);});
+})();
+
+/* repeating "Statement of work" animation */
+(function(){
+  var sh=document.querySelector('.sheet');
+  if(!sh||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function play(){
+    sh.classList.remove('anim','fade');void sh.offsetWidth;sh.classList.add('anim');
+    setTimeout(function(){sh.classList.add('fade');},6400);
+    setTimeout(play,7200);
+  }
+  play();
+})();
+
+/* FAQ open/close animation */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('details').forEach(function(d){
+    var sm=d.querySelector('summary'),body=d.querySelector('p'),run=null;
+    sm.addEventListener('click',function(e){
+      e.preventDefault();
+      if(reduce){d.open=!d.open;d.classList.toggle('is-open',d.open);return;}
+      if(run){run.cancel();run=null;}
+      var start=d.offsetHeight,opening=!d.classList.contains('is-open'),end;
+      d.classList.toggle('is-open',opening);
+      if(opening){d.open=true;end=d.offsetHeight;}
+      else{d.open=false;end=d.offsetHeight;d.open=true;}
+      run=d.animate([{height:start+'px'},{height:end+'px'}],{duration:320,easing:'cubic-bezier(.3,.7,.2,1)'});
+      body.animate([{opacity:opening?0:1},{opacity:opening?1:0}],{duration:320,easing:'ease',fill:'both'});
+      run.onfinish=function(){run=null;d.open=opening;};
+    });
+  });
+})();
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim(),c=document.getElementById('c').value.trim(),
+      s=document.getElementById('s').value,m=document.getElementById('m').value.trim(),
+      out=document.getElementById('msg');
+  if(!n||!c){out.textContent='Please enter your name and a phone number or email.';return;}
+  var to=document.getElementById('mail').textContent;
+  var body='Name: '+n+'\nContact: '+c+'\nService: '+s+'\n\n'+m;
+  window.location.href='mailto:'+to+'?subject='+encodeURIComponent('Enquiry: '+s)+'&body='+encodeURIComponent(body);
+  out.textContent='Opening your email app. If nothing opens, please write to us directly.';
+});
+</script>
+</body>
+</html>
